@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Array Operations Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    h1 {
+      color: #333;
+    }
+    .output {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Array Operations (push, pop, shift, unshift)</h1>
+
+  <button onclick="pushItem()">Push 'Orange'</button>
+  <button onclick="popItem()">Pop</button>
+  <button onclick="unshiftItem()">Unshift 'Mango'</button>
+  <button onclick="shiftItem()">Shift</button>
+  <button onclick="printArray()">Print Array</button>
+
+  <div class="output" id="output">Array: ["Apple", "Banana", "Cherry"]</div>
+
+  <script>
+   
+    let fruits = ["Apple", "Banana", "Cherry"];
+
+    
+    const output = document.getElementById('output');
+
+   
+    function pushItem() {
+      fruits.push("Orange");
+      showMessage("After push('Orange'):");
+    }
+
+    function popItem() {
+      fruits.pop();
+      showMessage("After pop():");
+    }
+
+    function unshiftItem() {
+      fruits.unshift("Mango");
+      showMessage("After unshift('Mango'):");
+    }
+
+    function shiftItem() {
+      fruits.shift();
+      showMessage("After shift():");
+    }
+
+    function printArray() {
+      let result = "Final array elements:\n";
+      for (let i = 0; i < fruits.length; i++) {
+        result += fruits[i] + "\n";
+      }
+      output.textContent = result;
+    }
+
+   
+    function showMessage(message) {
+      output.textContent = message + "\n" + JSON.stringify(fruits);
+    }
+  </script>
+
+</body>
+</html>
